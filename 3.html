@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Eksklusif</title>
+    <style>
+        /* Tampilan Elegan & Premium untuk E-Commerce */
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #0A0A0A;
+            --card-bg: #1A1A1A;
+            --text-main: #E0E0E0;
+            --text-muted: #888888;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .store-container {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header h1 {
+            color: var(--gold);
+            margin: 0;
+            font-weight: normal;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            display: flex;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .product-section {
+            flex: 1;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px 20px;
+            border-left: 3px solid var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .product-card h3 {
+            margin: 0 0 5px 0;
+            color: #FFF;
+        }
+
+        .product-card p {
+            margin: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .action-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 15px;
+            width: 100%;
+            font-size: 1rem;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            background-color: var(--gold);
+            color: var(--dark-bg);
+        }
+
+        .receipt-terminal {
+            flex: 1;
+            background-color: #000;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #0F0; /* Teks hijau ala terminal */
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #333;
+        }
+
+        .receipt-terminal span.gold-text {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="store-container">
+        <div class="header">
+            <h1>TIO GIBRAN EXCLUSIVE</h1>
+            <p>Koleksi Buku Komunikasi Dakwah & Praktik Muamalah Premium</p>
+        </div>
+        
+        <div class="content">
+            <div class="product-section">
+                <div class="product-card">
+                    <h3>Buku: Resepsi Pesan Digital</h3>
+                    <p>Rp 150.000</p>
+                </div>
+                <div class="product-card">
+                    <h3>Buku: Konsep Bagi Hasil Syariah</h3>
+                    <p>Rp 200.000</p>
+                </div>
+                <button class="action-btn" id="btnProses">Proses Transaksi</button>
+            </div>
+
+            <div class="receipt-terminal" id="layarOutput">
+                >> Menunggu proses checkout...<br>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Memilih elemen layar output untuk menampilkan hasil
+        const layar = document.getElementById("layarOutput");
+        
+        function cetakKeLayar(pesan) {
+            layar.innerHTML += `>> ${pesan}<br>`;
+            layar.scrollTop = layar.scrollHeight;
+        }
+
+        /* =========================================
+           1. CONTOH GLOBAL SCOPE
+           Variabel ini dideklarasikan di luar fungsi apapun.
+           Bisa diakses dari mana saja (dalam fungsi maupun luar fungsi).
+           ========================================= */
+        
+        // Global Scope Contoh 1: Menggunakan var
+        var namaPelanggan = "Tio Gibran"; 
+
+        // Global Scope Contoh 2: Menggunakan let
+        let totalBelanjaGlobal = 0; 
+
+
+        /* =========================================
+           FUNGSI UTAMA TRANSAKSI
+           ========================================= */
+        document.getElementById("btnProses").addEventListener("click", function() {
+            layar.innerHTML = ""; // Bersihkan layar
+            cetakKeLayar(`<span class="gold-text">Memulai transaksi untuk: ${namaPelanggan}</span>`); // Memanggil Global Scope 1
+
+            /* =========================================
+               2. CONTOH LOCAL SCOPE (FUNCTION SCOPE)
+               Variabel ini hanya bisa diakses di dalam fungsi tempat ia dibuat.
+               ========================================= */
+            
+            function hitungTotalDanPajak(hargaBarang1, hargaBarang2) {
+                // Local Scope Contoh 1: Menggunakan var
+                var pajakPlatform = 5000; 
+                
+                // Local Scope Contoh 2: Menggunakan let
+                let biayaLayanan = 2500; 
+
+                return hargaBarang1 + hargaBarang2 + pajakPlatform + biayaLayanan;
+            }
+
+            // Memanggil fungsi yang menggunakan variabel local scope
+            totalBelanjaGlobal = hitungTotalDanPajak(150000, 200000); // Menyimpan hasil ke Global Scope 2
+            cetakKeLayar(`Total belanja & biaya: Rp ${totalBelanjaGlobal}`);
+
+
+            /* =========================================
+               3. CONTOH BLOCK SCOPE
+               Variabel ini dibuat di dalam kurung kurawal {} seperti if atau for.
+               Hanya bisa diakses di dalam blok kurung kurawal tersebut.
+               ========================================= */
+
+            // Block Scope Contoh 1: Di dalam blok IF menggunakan const
+            if (totalBelanjaGlobal > 300000) {
+                const diskonLoyalti = 20000; // Block Scope 1 (Hanya ada di dalam IF ini)
+                totalBelanjaGlobal -= diskonLoyalti;
+                cetakKeLayar(`Selamat! Anda mendapat diskon Rp ${diskonLoyalti}`);
+            }
+            // Jika kita panggil console.log(diskonLoyalti) di sini, akan terjadi ERROR (is not defined).
+
+            
+            // Block Scope Contoh 2: Di dalam blok FOR menggunakan let
+            const daftarBuku = ["Resepsi Pesan Digital", "Konsep Bagi Hasil Syariah"];
+            cetakKeLayar(`<span class="gold-text">Mempersiapkan barang:</span>`);
+            
+            for (let i = 0; i < daftarBuku.length; i++) {
+                let nomorRak = i + 1; // Block Scope 2 (Hanya ada di dalam FOR ini)
+                cetakKeLayar(`- Mengambil ${daftarBuku[i]} dari Rak 0${nomorRak}`);
+            }
+            // Jika kita panggil console.log(nomorRak) di sini, akan terjadi ERROR.
+
+            cetakKeLayar(`<br><span class="gold-text">TRANSAKSI SELESAI. Total Akhir: Rp ${totalBelanjaGlobal}</span>`);
+        });
+
+    </script>
+</body>
+</html>
